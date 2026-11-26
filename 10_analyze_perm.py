@@ -1,4 +1,4 @@
-"""Order-averaged analysis over ALL answer-option orderings (runs on your laptop; prints and saves AGGREGATE numbers only).
+ """Order-averaged analysis over ALL answer-option orderings (runs on your laptop; prints and saves AGGREGATE numbers only).
 
 What it does
   1. Reads the original-order and reversed-order predictions plus the 22 new orderings (Qwen: A, C, D; LLaVA: A, C).
