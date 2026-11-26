@@ -1,0 +1,7 @@
+{
+  "seed": 20261102,
+  "bootstrap": 10000,
+  "sign_flips": 20000,
+  "patients": 582,
+  "patient_column": "patient_id"
+}
