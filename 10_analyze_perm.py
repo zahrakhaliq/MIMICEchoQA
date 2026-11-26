@@ -237,6 +237,7 @@ def main():
                 chance = 100 * float(np.mean(1.0 / g["n_opt"].values[m]))
                 rows.append({"model": model, "condition": cond, "stratum": sname, "n_questions": int(m.sum()),
                              "n_outputs": int(g["n"].values[m].sum()), "order_avg_acc_pct": est, "ci_lo": lo, "ci_hi": hi, "chance_pct": chance})
+    pd.DataFrame(rows).to_csv(out / "accuracy_order_averaged_unrounded.csv", index=False)
     acc = pd.DataFrame(rows).round(2); acc.to_csv(out / "accuracy_order_averaged.csv", index=False)
     say("\n== ORDER-AVERAGED ACCURACY (%, patient-clustered 95% CI; chance shown) =="); say(acc.to_string(index=False))
 
@@ -259,6 +260,7 @@ def main():
     pdf = pd.DataFrame(prow)
     pdf["p_holm"] = np.nan
     for fam, g in pdf.groupby("family"): pdf.loc[g.index, "p_holm"] = holm(g["p_cluster"].values)
+    pdf.to_csv(out / "paired_comparisons_unrounded.csv", index=False)
     pdf = pdf.round({"diff_pp": 2, "ci_lo": 2, "ci_hi": 2, "p_cluster": 4, "p_holm": 4}); pdf.to_csv(out / "paired_comparisons.csv", index=False)
     say("\n== PAIRED DIFFERENCES (percentage points; positive = second condition better) =="); say(pdf.to_string(index=False))
     say("p_cluster = patient-level sign-flip test; p_holm = Holm correction within each family (primary / secondary / exploratory).")
@@ -358,10 +360,12 @@ def main():
                           ("replication" if (model == "llava" and nm in ("C vs A", "C vs B") and st == "all") else "descriptive")
                     crows.append({"set": sname_set, "model": model, "comparison": nm, "stratum": st, "n_questions": int(m.sum()),
                                   "diff_pp": est, "ci_lo": lo, "ci_hi": hi, "p_cluster": pv, "family": fam})
+    pd.DataFrame(arows).to_csv(out / "orig_rev_accuracy_unrounded.csv", index=False)
     adf = pd.DataFrame(arows).round(2); adf.to_csv(out / "orig_rev_accuracy.csv", index=False)
     cdf2 = pd.DataFrame(crows); cdf2["p_holm"] = np.nan
     for (sset, fam), g in cdf2.groupby(["set", "family"]):
         if fam == "prespecified": cdf2.loc[g.index, "p_holm"] = holm(g["p_cluster"].values)
+    cdf2.to_csv(out / "orig_rev_paired_unrounded.csv", index=False)
     cdf2 = cdf2.round({"diff_pp": 2, "ci_lo": 2, "ci_hi": 2, "p_cluster": 4, "p_holm": 4}); cdf2.to_csv(out / "orig_rev_paired.csv", index=False)
     say("\n== ORIGINAL ORDER, REVERSED ORDER AND THEIR AVERAGE (same patient-clustered method; condition B exists only in these orders) ==")
     say("Note: Qwen condition D was not run in reversed order, so for D the 'reversed' rows are absent and the 'average' equals the original order.")
