@@ -1,4 +1,4 @@
- """Order-averaged analysis over ALL answer-option orderings (runs on your laptop; prints and saves AGGREGATE numbers only).
+"""Order-averaged analysis over ALL answer-option orderings (runs on your laptop; prints and saves AGGREGATE numbers only).
 
 What it does
   1. Reads the original-order and reversed-order predictions plus the 22 new orderings (Qwen: A, C, D; LLaVA: A, C).
@@ -16,11 +16,12 @@ Nothing record-level is written to --out_dir.
 import argparse, glob, json, os, re, sys
 from pathlib import Path
 import numpy as np
+import zlib
 import pandas as pd
 
 L = ["A", "B", "C", "D"]
 PAT_CANDIDATES = ["patient_id", "subject_id", "patient", "subject"]
-KEEP_COND = ["A", "C", "D"]
+KEEP_COND = ["A", "B", "C", "D"]
 MODELS = ["qwen", "llava"]
 STRATA = {"all": None, "2-option": "2", "3/4-option": "34", "4-option only": "4"}
 
@@ -71,6 +72,10 @@ def build_long(a, idx, nopt, pmap):
             m = re.search(r"_perm_(\d{4})\.csv$", f)
             if m:
                 srcs.append((m.group(1), f, f"dataset_index_perm_{m.group(1)}.parquet"))
+        for f in sorted(glob.glob(os.path.join(a.perm_dir, f"perm_{model}_B", f"predictions_{model}_perm_*.csv"))):
+            m = re.search(r"_perm_(\d{4})\.csv$", f)
+            if m:
+                srcs.append((m.group(1), f, f"dataset_index_perm_{m.group(1)}.parquet"))
         for ordering, path, mapfile in srcs:
             d = load_pred(path)
             counts.append({"model": model, "source": ordering if ordering in ("orig", "rev") else "new",
@@ -114,6 +119,11 @@ def ci_acc(vals, pat, P, bidx, scale=100.0):
     den = N[bidx].sum(1); num = S[bidx].sum(1)
     bs = num[den > 0] / den[den > 0]
     return scale * point, scale * np.percentile(bs, 2.5), scale * np.percentile(bs, 97.5)
+
+
+def test_rng(seed, *key):
+    # one fixed random stream per test, so p-values do not depend on run order
+    return np.random.default_rng([int(seed), zlib.crc32('|'.join(map(str, key)).encode())])
 
 
 def signflip_p(vals, pat, P, rng, R=20000, chunk=2000):
@@ -242,7 +252,7 @@ def main():
     say("\n== ORDER-AVERAGED ACCURACY (%, patient-clustered 95% CI; chance shown) =="); say(acc.to_string(index=False))
 
     # ---- paired comparisons
-    comps = [("qwen", "A", "C"), ("llava", "A", "C"), ("qwen", "C", "D")]
+    comps = [("qwen", "A", "C"), ("llava", "A", "C"), ("qwen", "A", "B"), ("llava", "A", "B"), ("qwen", "B", "C"), ("llava", "B", "C"), ("qwen", "C", "D")]
     prow = []
     for model, c1, c2 in comps:
         g = paired_q(long, model, c1, c2)
@@ -253,8 +263,8 @@ def main():
             if m.sum() == 0: continue
             d = (g["a2"] - g["a1"]).values[m]
             est, lo, hi = ci_acc(d, pat[m], P, bidx)
-            pv = signflip_p(d, pat[m], P, rng, R=a.flips)
-            fam = "primary" if (c1, c2, sname) == ("A", "C", "all") else ("exploratory" if c2 == "D" else "secondary")
+            pv = signflip_p(d, pat[m], P, test_rng(a.seed, 'paired', model, c1, c2, sname), R=a.flips)
+            fam = "primary" if (c1, c2, sname) == ("A", "C", "all") else ("exploratory" if c2 == "D" else ("condition B" if "B" in (c1, c2) else "secondary"))
             prow.append({"model": model, "comparison": f"{c2} vs {c1}", "stratum": sname, "n_questions": int(m.sum()),
                          "diff_pp": est, "ci_lo": lo, "ci_hi": hi, "p_cluster": pv, "family": fam})
     pdf = pd.DataFrame(prow)
@@ -270,8 +280,8 @@ def main():
     for model in MODELS:
         for cond in KEEP_COND:
             d = long[(long.model == model) & (long.condition == cond)]
-            for sname, skey in [("2-option", "2"), ("3/4-option", "34")]:
-                dd = d[d.n_opt == 2] if skey == "2" else d[d.n_opt >= 3]
+            for sname, skey in [("2-option", "2"), ("3/4-option", "34"), ("4-option only", "4")]:
+                dd = d[d.n_opt == 2] if skey == "2" else (d[d.n_opt == 4] if skey == "4" else d[d.n_opt >= 3])
                 for o, g in dd.groupby("ordering"):
                     orows.append({"model": model, "condition": cond, "stratum": sname, "ordering": o, "n": len(g), "acc_pct": 100 * g["correct"].mean()})
     odf = pd.DataFrame(orows).round(2); odf.to_csv(out / "accuracy_by_ordering.csv", index=False)
@@ -330,6 +340,34 @@ def main():
         dd = pd.DataFrame(r).round(2); dd.to_csv(out / "donor_answer_change_qwen.csv", index=False)
         say("\n== QWEN: share of answers that changed when eight frames were replaced by another patient's (D vs C) =="); say(dd.to_string(index=False))
 
+    # ---- transitions between conditions on identical question-order pairs
+    trows = []
+    for model, c1, c2 in [("qwen", "A", "C"), ("llava", "A", "C"), ("qwen", "C", "D")]:
+        dd0 = long[(long.model == model) & long.condition.isin([c1, c2])]
+        if dd0.empty: continue
+        w = dd0.pivot_table(index=["messages_id", "ordering"], columns="condition", values=["pred", "correct"], aggfunc="first").dropna()
+        if w.empty: continue
+        p1, p2 = w[("pred", c1)], w[("pred", c2)]; k1, k2 = w[("correct", c1)].astype(bool), w[("correct", c2)].astype(bool)
+        ind = pd.DataFrame({"wrong_to_right": (~k1 & k2), "right_to_wrong": (k1 & ~k2), "wrong_to_different_wrong": (~k1 & ~k2 & (p1 != p2)),
+                            "right_to_right": (k1 & k2), "wrong_to_same_wrong": (~k1 & ~k2 & (p1 == p2))}).astype(float)
+        ind["changed"] = ind.wrong_to_right + ind.right_to_wrong + ind.wrong_to_different_wrong
+        ind["acc_first"] = k1.astype(float); ind["acc_second"] = k2.astype(float)
+        g = ind.groupby(level=0).mean(); npairs = ind.groupby(level=0).size()
+        g["n_opt"] = g.index.map(nopt); pat = g.index.map(pat_of).values.astype(int)
+        for sname, skey in STRATA.items():
+            if skey == "34": continue
+            m = stratum_mask(g["n_opt"], skey)
+            if m.sum() == 0: continue
+            row = {"model": model, "from": c1, "to": c2, "stratum": sname, "n_questions": int(m.sum()), "n_question_order_pairs": int(npairs.values[m].sum())}
+            for col in ["wrong_to_right", "right_to_wrong", "wrong_to_different_wrong", "wrong_to_same_wrong", "right_to_right", "changed", "acc_first", "acc_second"]:
+                est, lo, hi = ci_acc(g[col].values[m], pat[m], P, bidx)
+                row[col] = est; row[col + "_lo"] = lo; row[col + "_hi"] = hi
+            row["net_change_pp"] = row["wrong_to_right"] - row["right_to_wrong"]
+            trows.append(row)
+    tdf = pd.DataFrame(trows); tdf.to_csv(out / "transitions_unrounded.csv", index=False)
+    tdf.round(2).to_csv(out / "transitions.csv", index=False)
+    say("\n== TRANSITIONS between conditions on identical question-order pairs (% of question-order pairs, averaged within question) =="); say(tdf.round(2).to_string(index=False))
+
     # ---- original, reversed and 2-order average, from the same analysis (one consistent output)
     sets = {"original order": ["orig"], "reversed order": ["rev"], "original+reversed average": ["orig", "rev"]}
     arows, crows = [], []
@@ -355,7 +393,7 @@ def main():
                     if m.sum() == 0: continue
                     d = (g["a2"] - g["a1"]).values[m]
                     est, lo, hi = ci_acc(d, pat[m], P, bidx)
-                    pv = signflip_p(d, pat[m], P, rng, R=a.flips)
+                    pv = signflip_p(d, pat[m], P, test_rng(a.seed, 'origrev', model, nm, st), R=a.flips)
                     fam = "prespecified" if (model == "qwen" and nm in ("C vs A", "C vs B") and st == "all") else \
                           ("replication" if (model == "llava" and nm in ("C vs A", "C vs B") and st == "all") else "descriptive")
                     crows.append({"set": sname_set, "model": model, "comparison": nm, "stratum": st, "n_questions": int(m.sum()),
