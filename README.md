@@ -18,7 +18,8 @@ No echocardiogram frames, videos, record-level data or review forms are included
 - 04_evaluate.py: scoring
 - 07_review_helper.py, 08_open_case.py: manual review of 70 cases (local use only)
 - 09_check_perm_out*.py, 11_check_image_deli*.py, check_predictions.py: output and input checks
-- 10_analyze_perm.py: order-averaged accuracy, patient-clustered bootstrap, sign-flip tests, Holm correction
+- 10_analyze_perm.py: order-averaged accuracy, patient-clustered bootstrap, sign-flip tests, Holm correction, and answer-transition tables (outputs in results/analysis_outputs/)
+- make_figures_2_4_5.py: redraws Figures 2, 4 and 5 from the CSVs in results/analysis_outputs/. Run: python make_figures_2_4_5.py results/analysis_outputs <output folder>
 - 12_link_review_to_results.py: links review ratings to accuracy (aggregate output only)
 - 13_patient_multiplicity*.py: patients with more than one record
 
