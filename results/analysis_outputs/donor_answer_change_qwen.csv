@@ -1,0 +1,5 @@
+stratum,n_questions,answers_changed_pct,ci_lo,ci_hi
+all,622,10.81,9.3,12.43
+2-option,301,9.47,6.75,12.38
+3/4-option,321,12.06,10.69,13.56
+4-option only,320,12.1,10.72,13.6

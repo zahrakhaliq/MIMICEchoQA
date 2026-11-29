@@ -1,0 +1,7 @@
+model,source,files,outputs,parse_ok
+llava,new,44,21132,21132
+llava,orig,1,1866,1866
+llava,rev,1,1866,1866
+qwen,new,44,28176,28176
+qwen,orig,1,2488,2488
+qwen,rev,1,2488,2488

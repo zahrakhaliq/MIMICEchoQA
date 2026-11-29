@@ -1,0 +1,351 @@
+model,condition,stratum,ordering,n,acc_pct
+qwen,A,2-option,orig,301,80.4
+qwen,A,2-option,rev,301,64.12
+qwen,A,3/4-option,0132,321,26.79
+qwen,A,3/4-option,0213,321,30.84
+qwen,A,3/4-option,0231,321,33.96
+qwen,A,3/4-option,0312,321,47.66
+qwen,A,3/4-option,0321,320,43.12
+qwen,A,3/4-option,1023,320,32.81
+qwen,A,3/4-option,1032,320,35.62
+qwen,A,3/4-option,1203,320,26.56
+qwen,A,3/4-option,1230,320,25.0
+qwen,A,3/4-option,1302,320,35.0
+qwen,A,3/4-option,1320,320,30.31
+qwen,A,3/4-option,2013,320,29.69
+qwen,A,3/4-option,2031,320,26.56
+qwen,A,3/4-option,2103,320,18.12
+qwen,A,3/4-option,2130,320,22.81
+qwen,A,3/4-option,2301,320,39.38
+qwen,A,3/4-option,2310,320,52.5
+qwen,A,3/4-option,3012,320,25.94
+qwen,A,3/4-option,3021,320,17.19
+qwen,A,3/4-option,3102,320,19.69
+qwen,A,3/4-option,3120,320,22.19
+qwen,A,3/4-option,3201,320,25.0
+qwen,A,3/4-option,orig,321,24.3
+qwen,A,3/4-option,rev,321,36.14
+qwen,A,4-option only,0132,320,26.88
+qwen,A,4-option only,0213,320,30.63
+qwen,A,4-option only,0231,320,33.75
+qwen,A,4-option only,0312,320,47.81
+qwen,A,4-option only,0321,320,43.12
+qwen,A,4-option only,1023,320,32.81
+qwen,A,4-option only,1032,320,35.62
+qwen,A,4-option only,1203,320,26.56
+qwen,A,4-option only,1230,320,25.0
+qwen,A,4-option only,1302,320,35.0
+qwen,A,4-option only,1320,320,30.31
+qwen,A,4-option only,2013,320,29.69
+qwen,A,4-option only,2031,320,26.56
+qwen,A,4-option only,2103,320,18.12
+qwen,A,4-option only,2130,320,22.81
+qwen,A,4-option only,2301,320,39.38
+qwen,A,4-option only,2310,320,52.5
+qwen,A,4-option only,3012,320,25.94
+qwen,A,4-option only,3021,320,17.19
+qwen,A,4-option only,3102,320,19.69
+qwen,A,4-option only,3120,320,22.19
+qwen,A,4-option only,3201,320,25.0
+qwen,A,4-option only,orig,320,24.06
+qwen,A,4-option only,rev,320,35.94
+qwen,B,2-option,orig,301,50.5
+qwen,B,2-option,rev,301,49.17
+qwen,B,3/4-option,0132,321,22.43
+qwen,B,3/4-option,0213,321,39.88
+qwen,B,3/4-option,0231,321,31.78
+qwen,B,3/4-option,0312,321,33.96
+qwen,B,3/4-option,0321,320,33.44
+qwen,B,3/4-option,1023,320,21.88
+qwen,B,3/4-option,1032,320,15.31
+qwen,B,3/4-option,1203,320,19.38
+qwen,B,3/4-option,1230,320,16.88
+qwen,B,3/4-option,1302,320,16.88
+qwen,B,3/4-option,1320,320,15.94
+qwen,B,3/4-option,2013,320,38.44
+qwen,B,3/4-option,2031,320,23.12
+qwen,B,3/4-option,2103,320,35.62
+qwen,B,3/4-option,2130,320,31.87
+qwen,B,3/4-option,2301,320,22.81
+qwen,B,3/4-option,2310,320,29.06
+qwen,B,3/4-option,3012,320,19.06
+qwen,B,3/4-option,3021,320,14.06
+qwen,B,3/4-option,3102,320,14.69
+qwen,B,3/4-option,3120,320,18.75
+qwen,B,3/4-option,3201,320,14.69
+qwen,B,3/4-option,orig,321,29.91
+qwen,B,3/4-option,rev,321,24.3
+qwen,B,4-option only,0132,320,22.5
+qwen,B,4-option only,0213,320,40.0
+qwen,B,4-option only,0231,320,31.87
+qwen,B,4-option only,0312,320,34.06
+qwen,B,4-option only,0321,320,33.44
+qwen,B,4-option only,1023,320,21.88
+qwen,B,4-option only,1032,320,15.31
+qwen,B,4-option only,1203,320,19.38
+qwen,B,4-option only,1230,320,16.88
+qwen,B,4-option only,1302,320,16.88
+qwen,B,4-option only,1320,320,15.94
+qwen,B,4-option only,2013,320,38.44
+qwen,B,4-option only,2031,320,23.12
+qwen,B,4-option only,2103,320,35.62
+qwen,B,4-option only,2130,320,31.87
+qwen,B,4-option only,2301,320,22.81
+qwen,B,4-option only,2310,320,29.06
+qwen,B,4-option only,3012,320,19.06
+qwen,B,4-option only,3021,320,14.06
+qwen,B,4-option only,3102,320,14.69
+qwen,B,4-option only,3120,320,18.75
+qwen,B,4-option only,3201,320,14.69
+qwen,B,4-option only,orig,320,29.69
+qwen,B,4-option only,rev,320,24.06
+qwen,C,2-option,orig,301,62.46
+qwen,C,2-option,rev,301,60.13
+qwen,C,3/4-option,0132,321,26.48
+qwen,C,3/4-option,0213,321,30.84
+qwen,C,3/4-option,0231,321,36.76
+qwen,C,3/4-option,0312,321,23.05
+qwen,C,3/4-option,0321,320,35.94
+qwen,C,3/4-option,1023,320,20.0
+qwen,C,3/4-option,1032,320,19.38
+qwen,C,3/4-option,1203,320,19.38
+qwen,C,3/4-option,1230,320,18.44
+qwen,C,3/4-option,1302,320,21.56
+qwen,C,3/4-option,1320,320,21.88
+qwen,C,3/4-option,2013,320,32.19
+qwen,C,3/4-option,2031,320,25.94
+qwen,C,3/4-option,2103,320,26.25
+qwen,C,3/4-option,2130,320,28.44
+qwen,C,3/4-option,2301,320,31.25
+qwen,C,3/4-option,2310,320,32.5
+qwen,C,3/4-option,3012,320,20.31
+qwen,C,3/4-option,3021,320,19.69
+qwen,C,3/4-option,3102,320,20.31
+qwen,C,3/4-option,3120,320,23.12
+qwen,C,3/4-option,3201,320,19.69
+qwen,C,3/4-option,orig,321,23.05
+qwen,C,3/4-option,rev,321,23.05
+qwen,C,4-option only,0132,320,26.56
+qwen,C,4-option only,0213,320,30.94
+qwen,C,4-option only,0231,320,36.88
+qwen,C,4-option only,0312,320,23.12
+qwen,C,4-option only,0321,320,35.94
+qwen,C,4-option only,1023,320,20.0
+qwen,C,4-option only,1032,320,19.38
+qwen,C,4-option only,1203,320,19.38
+qwen,C,4-option only,1230,320,18.44
+qwen,C,4-option only,1302,320,21.56
+qwen,C,4-option only,1320,320,21.88
+qwen,C,4-option only,2013,320,32.19
+qwen,C,4-option only,2031,320,25.94
+qwen,C,4-option only,2103,320,26.25
+qwen,C,4-option only,2130,320,28.44
+qwen,C,4-option only,2301,320,31.25
+qwen,C,4-option only,2310,320,32.5
+qwen,C,4-option only,3012,320,20.31
+qwen,C,4-option only,3021,320,19.69
+qwen,C,4-option only,3102,320,20.31
+qwen,C,4-option only,3120,320,23.12
+qwen,C,4-option only,3201,320,19.69
+qwen,C,4-option only,orig,320,22.81
+qwen,C,4-option only,rev,320,23.12
+qwen,D,2-option,orig,301,64.12
+qwen,D,2-option,rev,301,61.46
+qwen,D,3/4-option,0132,321,26.79
+qwen,D,3/4-option,0213,321,31.78
+qwen,D,3/4-option,0231,321,37.07
+qwen,D,3/4-option,0312,321,23.36
+qwen,D,3/4-option,0321,320,35.94
+qwen,D,3/4-option,1023,320,18.75
+qwen,D,3/4-option,1032,320,19.06
+qwen,D,3/4-option,1203,320,19.38
+qwen,D,3/4-option,1230,320,18.44
+qwen,D,3/4-option,1302,320,21.56
+qwen,D,3/4-option,1320,320,20.94
+qwen,D,3/4-option,2013,320,31.87
+qwen,D,3/4-option,2031,320,28.44
+qwen,D,3/4-option,2103,320,29.69
+qwen,D,3/4-option,2130,320,27.81
+qwen,D,3/4-option,2301,320,30.94
+qwen,D,3/4-option,2310,320,32.81
+qwen,D,3/4-option,3012,320,21.88
+qwen,D,3/4-option,3021,320,21.56
+qwen,D,3/4-option,3102,320,21.56
+qwen,D,3/4-option,3120,320,23.12
+qwen,D,3/4-option,3201,320,21.25
+qwen,D,3/4-option,orig,321,23.05
+qwen,D,3/4-option,rev,321,23.68
+qwen,D,4-option only,0132,320,26.88
+qwen,D,4-option only,0213,320,31.87
+qwen,D,4-option only,0231,320,37.19
+qwen,D,4-option only,0312,320,23.44
+qwen,D,4-option only,0321,320,35.94
+qwen,D,4-option only,1023,320,18.75
+qwen,D,4-option only,1032,320,19.06
+qwen,D,4-option only,1203,320,19.38
+qwen,D,4-option only,1230,320,18.44
+qwen,D,4-option only,1302,320,21.56
+qwen,D,4-option only,1320,320,20.94
+qwen,D,4-option only,2013,320,31.87
+qwen,D,4-option only,2031,320,28.44
+qwen,D,4-option only,2103,320,29.69
+qwen,D,4-option only,2130,320,27.81
+qwen,D,4-option only,2301,320,30.94
+qwen,D,4-option only,2310,320,32.81
+qwen,D,4-option only,3012,320,21.88
+qwen,D,4-option only,3021,320,21.56
+qwen,D,4-option only,3102,320,21.56
+qwen,D,4-option only,3120,320,23.12
+qwen,D,4-option only,3201,320,21.25
+qwen,D,4-option only,orig,320,22.81
+qwen,D,4-option only,rev,320,23.75
+llava,A,2-option,orig,301,79.07
+llava,A,2-option,rev,301,76.08
+llava,A,3/4-option,0132,321,37.69
+llava,A,3/4-option,0213,321,39.88
+llava,A,3/4-option,0231,321,29.28
+llava,A,3/4-option,0312,321,33.02
+llava,A,3/4-option,0321,320,25.62
+llava,A,3/4-option,1023,320,55.0
+llava,A,3/4-option,1032,320,50.0
+llava,A,3/4-option,1203,320,40.31
+llava,A,3/4-option,1230,320,37.81
+llava,A,3/4-option,1302,320,37.81
+llava,A,3/4-option,1320,320,34.38
+llava,A,3/4-option,2013,320,28.44
+llava,A,3/4-option,2031,320,27.5
+llava,A,3/4-option,2103,320,28.12
+llava,A,3/4-option,2130,320,26.25
+llava,A,3/4-option,2301,320,25.62
+llava,A,3/4-option,2310,320,25.62
+llava,A,3/4-option,3012,320,9.38
+llava,A,3/4-option,3021,320,7.19
+llava,A,3/4-option,3102,320,7.19
+llava,A,3/4-option,3120,320,7.19
+llava,A,3/4-option,3201,320,7.19
+llava,A,3/4-option,orig,321,39.56
+llava,A,3/4-option,rev,321,7.48
+llava,A,4-option only,0132,320,37.5
+llava,A,4-option only,0213,320,39.69
+llava,A,4-option only,0231,320,29.38
+llava,A,4-option only,0312,320,33.12
+llava,A,4-option only,0321,320,25.62
+llava,A,4-option only,1023,320,55.0
+llava,A,4-option only,1032,320,50.0
+llava,A,4-option only,1203,320,40.31
+llava,A,4-option only,1230,320,37.81
+llava,A,4-option only,1302,320,37.81
+llava,A,4-option only,1320,320,34.38
+llava,A,4-option only,2013,320,28.44
+llava,A,4-option only,2031,320,27.5
+llava,A,4-option only,2103,320,28.12
+llava,A,4-option only,2130,320,26.25
+llava,A,4-option only,2301,320,25.62
+llava,A,4-option only,2310,320,25.62
+llava,A,4-option only,3012,320,9.38
+llava,A,4-option only,3021,320,7.19
+llava,A,4-option only,3102,320,7.19
+llava,A,4-option only,3120,320,7.19
+llava,A,4-option only,3201,320,7.19
+llava,A,4-option only,orig,320,39.69
+llava,A,4-option only,rev,320,7.5
+llava,B,2-option,orig,301,65.78
+llava,B,2-option,rev,301,57.14
+llava,B,3/4-option,0132,321,22.43
+llava,B,3/4-option,0213,321,34.89
+llava,B,3/4-option,0231,321,20.56
+llava,B,3/4-option,0312,321,28.66
+llava,B,3/4-option,0321,320,21.88
+llava,B,3/4-option,1023,320,38.44
+llava,B,3/4-option,1032,320,32.5
+llava,B,3/4-option,1203,320,31.56
+llava,B,3/4-option,1230,320,30.94
+llava,B,3/4-option,1302,320,28.75
+llava,B,3/4-option,1320,320,33.44
+llava,B,3/4-option,2013,320,28.75
+llava,B,3/4-option,2031,320,25.94
+llava,B,3/4-option,2103,320,29.38
+llava,B,3/4-option,2130,320,26.56
+llava,B,3/4-option,2301,320,24.69
+llava,B,3/4-option,2310,320,25.31
+llava,B,3/4-option,3012,320,10.0
+llava,B,3/4-option,3021,320,10.31
+llava,B,3/4-option,3102,320,11.88
+llava,B,3/4-option,3120,320,15.0
+llava,B,3/4-option,3201,320,10.62
+llava,B,3/4-option,orig,321,30.53
+llava,B,3/4-option,rev,321,13.08
+llava,B,4-option only,0132,320,22.5
+llava,B,4-option only,0213,320,35.0
+llava,B,4-option only,0231,320,20.62
+llava,B,4-option only,0312,320,28.75
+llava,B,4-option only,0321,320,21.88
+llava,B,4-option only,1023,320,38.44
+llava,B,4-option only,1032,320,32.5
+llava,B,4-option only,1203,320,31.56
+llava,B,4-option only,1230,320,30.94
+llava,B,4-option only,1302,320,28.75
+llava,B,4-option only,1320,320,33.44
+llava,B,4-option only,2013,320,28.75
+llava,B,4-option only,2031,320,25.94
+llava,B,4-option only,2103,320,29.38
+llava,B,4-option only,2130,320,26.56
+llava,B,4-option only,2301,320,24.69
+llava,B,4-option only,2310,320,25.31
+llava,B,4-option only,3012,320,10.0
+llava,B,4-option only,3021,320,10.31
+llava,B,4-option only,3102,320,11.88
+llava,B,4-option only,3120,320,15.0
+llava,B,4-option only,3201,320,10.62
+llava,B,4-option only,orig,320,30.63
+llava,B,4-option only,rev,320,13.12
+llava,C,2-option,orig,301,65.45
+llava,C,2-option,rev,301,60.13
+llava,C,3/4-option,0132,321,22.12
+llava,C,3/4-option,0213,321,33.33
+llava,C,3/4-option,0231,321,21.18
+llava,C,3/4-option,0312,321,28.35
+llava,C,3/4-option,0321,320,22.5
+llava,C,3/4-option,1023,320,35.94
+llava,C,3/4-option,1032,320,30.31
+llava,C,3/4-option,1203,320,31.87
+llava,C,3/4-option,1230,320,29.38
+llava,C,3/4-option,1302,320,27.19
+llava,C,3/4-option,1320,320,31.56
+llava,C,3/4-option,2013,320,28.75
+llava,C,3/4-option,2031,320,25.31
+llava,C,3/4-option,2103,320,29.38
+llava,C,3/4-option,2130,320,26.56
+llava,C,3/4-option,2301,320,25.62
+llava,C,3/4-option,2310,320,25.94
+llava,C,3/4-option,3012,320,11.25
+llava,C,3/4-option,3021,320,10.94
+llava,C,3/4-option,3102,320,12.5
+llava,C,3/4-option,3120,320,16.56
+llava,C,3/4-option,3201,320,11.88
+llava,C,3/4-option,orig,321,28.35
+llava,C,3/4-option,rev,321,13.4
+llava,C,4-option only,0132,320,22.19
+llava,C,4-option only,0213,320,33.44
+llava,C,4-option only,0231,320,21.25
+llava,C,4-option only,0312,320,28.44
+llava,C,4-option only,0321,320,22.5
+llava,C,4-option only,1023,320,35.94
+llava,C,4-option only,1032,320,30.31
+llava,C,4-option only,1203,320,31.87
+llava,C,4-option only,1230,320,29.38
+llava,C,4-option only,1302,320,27.19
+llava,C,4-option only,1320,320,31.56
+llava,C,4-option only,2013,320,28.75
+llava,C,4-option only,2031,320,25.31
+llava,C,4-option only,2103,320,29.38
+llava,C,4-option only,2130,320,26.56
+llava,C,4-option only,2301,320,25.62
+llava,C,4-option only,2310,320,25.94
+llava,C,4-option only,3012,320,11.25
+llava,C,4-option only,3021,320,10.94
+llava,C,4-option only,3102,320,12.5
+llava,C,4-option only,3120,320,16.56
+llava,C,4-option only,3201,320,11.88
+llava,C,4-option only,orig,320,28.44
+llava,C,4-option only,rev,320,13.44
