@@ -92,6 +92,10 @@ def run_stage(a):
     if a.model == "llava":
         import transformers.integrations.sdpa_attention as _sa
         _sa.use_gqa_in_sdpa = lambda *x, **k: False
+    if a.no_math_sdp and not a.dry_run:
+        import torch
+        torch.backends.cuda.enable_math_sdp(False); torch.backends.cuda.enable_mem_efficient_sdp(True)
+        print("SDPA math kernel disabled (memory-efficient kernel only)")
     mm = None
     if a.model == "llava":
         import torch
@@ -100,7 +104,7 @@ def run_stage(a):
     elif a.model == "qwen": runner = inf.QwenRunner(model_id, a.revision, False, a.max_pixels, a.min_pixels, mm)
     else: runner = inf.LlavaRunner(model_id, a.revision, False, mm)
     cfg = {"model_id": model_id, "revision": runner.revision, "precision": runner.precision, "question": QUESTION,
-           "orders": ORDERS, "conditions": a.conditions, "max_new_tokens": 16, "do_sample": False,
+           "orders": ORDERS, "conditions": a.conditions, "max_new_tokens": 16, "do_sample": False, "no_math_sdp": a.no_math_sdp,
            "max_pixels": a.max_pixels if a.model == "qwen" else None, "min_pixels": a.min_pixels if a.model == "qwen" else None,
            "frames": "B=f4, C=f0..f7 (same extraction as the main analysis)", "n_per_class": n, "seed_sample": SEED_SAMPLE,
            "versions": runner.versions}
@@ -166,5 +170,6 @@ if __name__ == "__main__":
     ap.add_argument("--conditions", nargs="+", default=["A", "B", "C"], choices=["A", "B", "C"])
     ap.add_argument("--n_per_class", type=int, default=100); ap.add_argument("--out", default=None)
     ap.add_argument("--pred", nargs="+"); ap.add_argument("--dry_run", action="store_true")
+    ap.add_argument("--no_math_sdp", action="store_true", help="disable PyTorch's memory-hungry 'math' attention kernel (same as 03_run_inference.py)")
     a = ap.parse_args()
     {"chroma": chroma_stage, "run": run_stage, "analyze": analyze_stage}[a.stage](a)
