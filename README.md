@@ -22,6 +22,7 @@ No echocardiogram frames, videos, record-level data or review forms are included
 - make_figures_2_4_5.py: redraws Figures 2, 4 and 5 from the CSVs in results/analysis_outputs/. Run: python make_figures_2_4_5.py results/analysis_outputs <output folder>
 - 12_link_review_to_results.py: links review ratings to accuracy (aggregate output only)
 - 13_patient_multiplicity*.py: patients with more than one record
+- 15_positive_control.py: color Doppler positive control (outputs in results/analysis_outputs/)
 
 ## Settings
 - Prompt: "Select the best answer to the following echocardiography question." + question + the existing options + "Return only one letter: A or B." (letters adapt to the number of options)
