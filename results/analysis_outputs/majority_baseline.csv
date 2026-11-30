@@ -1,0 +1,13 @@
+stratum,n_questions,model,condition,model_acc,model_ci,majority_baseline_acc,baseline_ci,model_minus_baseline_pp,diff_ci
+all,290,qwen,A,62.2,57.6 to 66.8,82.4,78.0 to 86.8,-20.2,-25.5 to -15.0
+all,290,qwen,C,47.4,42.1 to 52.6,82.4,78.0 to 86.8,-35.0,-41.5 to -28.5
+all,290,llava,A,58.4,54.0 to 62.9,82.4,78.0 to 86.8,-24.0,-29.4 to -18.7
+all,290,llava,C,44.1,39.2 to 49.0,82.4,78.0 to 86.8,-38.4,-44.9 to -31.7
+2-option,167,qwen,A,85.3,80.2 to 90.0,91.0,86.5 to 95.1,-5.7,-10.9 to -0.5
+2-option,167,qwen,C,67.1,59.9 to 73.9,91.0,86.5 to 95.1,-24.0,-32.2 to -15.7
+2-option,167,llava,A,81.1,76.1 to 85.8,91.0,86.5 to 95.1,-9.9,-15.7 to -4.2
+2-option,167,llava,C,64.1,57.5 to 70.6,91.0,86.5 to 95.1,-26.9,-34.8 to -18.9
+4-option only,123,qwen,A,30.8,26.7 to 34.9,70.7,62.9 to 78.7,-40.0,-48.9 to -31.0
+4-option only,123,qwen,C,20.6,16.2 to 25.3,70.7,62.9 to 78.7,-50.1,-59.8 to -40.3
+4-option only,123,llava,A,27.5,24.2 to 30.9,70.7,62.9 to 78.7,-43.2,-52.1 to -34.1
+4-option only,123,llava,C,16.9,12.9 to 21.2,70.7,62.9 to 78.7,-53.9,-64.6 to -42.9

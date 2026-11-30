@@ -1,0 +1,18 @@
+question_type,correct_answer_text,pos_A,pos_B,pos_C,pos_D,total
+2-option,no,0,153,,,153
+2-option,other (answer text with fewer than 5 questions),<5,<5,,,5
+2-option,yes,143,0,,,143
+2-option,ALL,146,155,,,301
+3-option,other (answer text with fewer than 5 questions),0,<5,0,,1
+3-option,ALL,0,1,0,,1
+4-option,55%,0,<5,<5,0,5
+4-option,65%,0,<5,<5,0,7
+4-option,75%,0,<5,<5,0,5
+4-option,mild,0,148,0,0,148
+4-option,mild/moderate,0,13,0,0,13
+4-option,moderate,0,0,57,0,57
+4-option,moderate/severe,0,0,7,0,7
+4-option,normal,8,0,0,0,8
+4-option,other (answer text with fewer than 5 questions),0,30,19,0,49
+4-option,severe,0,0,0,21,21
+4-option,ALL,8,201,90,21,320
