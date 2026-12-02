@@ -24,6 +24,8 @@ No echocardiogram frames, videos, record-level data or review forms are included
 - 13_patient_multiplicity*.py: patients with more than one record
 - 15_positive_control.py: color Doppler positive control (outputs in results/analysis_outputs/)
 - 16_answer_content_analysis.py: answer-text by position, majority-answer baseline and ordinal-order analyses (outputs in results/analysis_outputs/)
+- 17_extra_analyses.py: additional analyses (independent-shuffling simulation, yes/no sensitivity and specificity, higher-resolution check; outputs in results/analysis_outputs/)
+- 18_llm_reader.py: automated second reader (Qwen2.5-VL-32B-Instruct, 4-bit) on 70 sampled cases (aggregate output only)
 
 
 ## Settings
