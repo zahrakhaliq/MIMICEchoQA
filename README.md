@@ -11,7 +11,7 @@ No echocardiogram frames, videos, record-level data or review forms are included
 
 ## Scripts (run in numeric order)
 - 01_prepare_data.py: prepares the question table
-- 02_extract_frames.py: extracts eight evenly spaced frames per clip (np.linspace(0, n_frames-1, 8))
+- 02_extract_frames.py: extracts eight frames per clip at positions round(j/8 × (n−1)) for j = 0..7 (the midpoint frame is j = 4); writes sampling_manifest.csv with the chosen frame indices
 - 03_run_inference.py: runs Qwen2.5-VL-7B and LLaVA-OneVision-7B under conditions A-C
 - 03a_make_mismatch_*.py: builds the different-patient donor pairs (condition D)
 - 03c_make_permuted_indexes.py, 03d_run_permutations.py: answer-option orders (24 / 6 / 2) and inference
