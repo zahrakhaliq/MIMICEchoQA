@@ -26,6 +26,7 @@ No echocardiogram frames, videos, record-level data or review forms are included
 - 16_answer_content_analysis.py: answer-text by position, majority-answer baseline and ordinal-order analyses (outputs in results/analysis_outputs/)
 - 17_extra_analyses.py: additional analyses (independent-shuffling simulation, yes/no sensitivity and specificity, higher-resolution check; outputs in results/analysis_outputs/)
 - 18_majority_split.py: splits the recurring questions by whether the majority answer from other patients matched the reference answer, and compares the change from text only to eight frames in each group (outputs in results/analysis_outputs/)
+- 19_donor_shuffle.py: replaces each question's eight frames with those of other patients who received the identical prompt (recurring question templates) and compares accuracy (outputs in results/analysis_outputs/)
 
 
 ## Settings
