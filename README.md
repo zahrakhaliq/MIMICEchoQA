@@ -26,7 +26,10 @@ No echocardiogram frames, videos, record-level data or review forms are included
 - 16_answer_content_analysis.py: answer-text by position, majority-answer baseline and ordinal-order analyses (outputs in results/analysis_outputs/)
 - 17_extra_analyses.py: additional analyses (independent-shuffling simulation, yes/no sensitivity and specificity, higher-resolution check; outputs in results/analysis_outputs/)
 - 18_majority_split.py: splits the recurring questions by whether the majority answer from other patients matched the reference answer, and compares the change from text only to eight frames in each group (outputs in results/analysis_outputs/)
-- 19_donor_shuffle.py: replaces each question's eight frames with those of other patients who received the identical prompt (recurring question templates) and compares accuracy (outputs in results/analysis_outputs/)
+- 19_donor_shuffle.py: each question's frames replaced by other patients' frames with the identical prompt (Supplementary Table 17)
+- 20_logprob_rerun.py: log-probability rerun with cyclic rotations (conditions A, C, G; Qwen2.5-VL, LLaVA-OneVision, Qwen3-VL, MedGemma)
+- 21_logprob_analysis.py: analysis of the log-probability outputs (Supplementary Tables 18 to 20)
+- 22_grayscale_view_task.py: grayscale A4C vs PLAX view-recognition task on clips without colour (outputs in results/analysis_outputs/)
 
 
 ## Settings
